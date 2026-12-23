@@ -1,5 +1,7 @@
 # Tab Reaper
 
+<img src="icons/128.png" width="96" alt="Tab Reaper icon: a scythe on a browser tab">
+
 Chrome extension that closes the dead tab left behind when a link opens in its desktop app (Notion, Zoom, whatever you add).
 
 ## Install
