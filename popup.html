@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tab Reaper</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --fg: light-dark(#000000, #F7F3F0);
+    --fg-secondary: light-dark(#666666, #CECAC7);
+    --bg: light-dark(#FFFFFF, #242424);
+    --border-subtle: light-dark(#EDE9E6, #333333);
+    --border-strong: light-dark(#C4C0BD, #999999);
+    --border-hover: light-dark(#808080, #CCCCCC);
+    --primary: light-dark(#0129F1, #FFFFFF);
+    --primary-hover: light-dark(#0000BB, #F8F4F1);
+    --primary-contrast: light-dark(#FFFFFF, #000000);
+    --destructive: light-dark(#CC2800, #FF6B36);
+    --focus: light-dark(#DCEC5A, #718100);
+    --ghost-hover: light-dark(rgba(106, 38, 20, .1), rgba(255, 255, 255, .15));
+  }
+  body { width: 340px; margin: 0; padding: 16px; box-sizing: border-box; background: var(--bg); color: var(--fg); font: 400 14px/20px Inter, system-ui, sans-serif; }
+  label { display: block; margin-bottom: 4px; font-weight: 500; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  input, button { font: inherit; color: inherit; }
+  #rule { flex: 1; min-width: 0; height: 40px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 4px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  #rule:hover { box-shadow: inset 0 0 0 1px var(--border-hover); }
+  #rule:focus { outline: none; box-shadow: inset 0 0 0 1px var(--primary), 0 0 0 4px var(--focus); }
+  button { border: 0; border-radius: 999px; cursor: pointer; }
+  button:focus-visible, #seconds:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .primary { height: 40px; padding: 0 16px; background: var(--primary); color: var(--primary-contrast); font-weight: 500; }
+  .primary:hover { background: var(--primary-hover); }
+  .icon { width: 32px; height: 32px; flex-shrink: 0; background: transparent; font-size: 16px; }
+  .icon:hover { background: var(--ghost-hover); }
+  #error { margin: 4px 0 0; color: var(--destructive); font-size: 12px; line-height: 16px; }
+  ul { margin: 12px 0 16px; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-subtle); padding: 4px 0; }
+  li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #seconds { flex: 1; margin: 0; accent-color: var(--primary); }
+  output { min-width: 32px; text-align: right; color: var(--fg-secondary); }
+</style>
+<form id="add" novalidate>
+  <label for="rule">Domain or route</label>
+  <div class="row">
+    <input id="rule" placeholder="zoom.us/j/" autocomplete="off" spellcheck="false" aria-describedby="error">
+    <button class="primary">Add</button>
+  </div>
+  <p id="error" role="alert"></p>
+</form>
+<ul id="rules"></ul>
+<label for="seconds">Close after</label>
+<div class="row">
+  <input id="seconds" type="range" min="1" max="20">
+  <output id="shown" for="seconds"></output>
+</div>
+<script type="module" src="popup.js"></script>
+</html>
