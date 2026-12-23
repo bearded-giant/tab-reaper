@@ -4,11 +4,12 @@ Chrome extension that closes the dead tab left behind when a link opens in its d
 
 ## Install
 
-1. Open `chrome://extensions` and turn on Developer mode.
-2. Click Load unpacked and pick this directory.
-3. Pin it if you want the settings one click away.
+1. For Notion, turn on "Open links in desktop app" in Notion's web preferences first. Once the extension is loaded, it closes new Notion tabs before you can get to that setting.
+2. Open `chrome://extensions` (`brave://extensions` in Brave) and turn on Developer mode.
+3. Click Load unpacked and pick this directory.
+4. Pin it if you want the settings one click away.
 
-For Notion, also turn on "Open links in desktop app" in Notion's web preferences. This extension only closes tabs; it doesn't launch apps.
+This extension only closes tabs; it doesn't launch apps.
 
 ## Use
 
