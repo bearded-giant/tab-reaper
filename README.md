@@ -13,7 +13,7 @@ This extension only closes tabs; it doesn't launch apps.
 
 ## Use
 
-Click the icon to add or remove rules and set the delay, 1 to 20 seconds. The box is prefilled with the current tab's address, so you can open the popup on a dead tab, trim the address, and hit Add.
+Click the icon (behind the puzzle piece if it isn't pinned), or open Extension options from the extension's details page, to add or remove rules and set the delay, 1 to 20 seconds. The box is prefilled with the current tab's address, so you can open the popup on a dead tab, trim the address, and hit Add.
 
 A rule is a domain (`zoom.us`) or a domain plus a path prefix (`zoom.us/j/`). Subdomains always match.
 
